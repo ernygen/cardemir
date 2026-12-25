@@ -1,4 +1,29 @@
 (() => {
+  // raf30.js
+  var native = globalThis.requestAnimationFrame.bind(globalThis);
+  var stop = globalThis.cancelAnimationFrame.bind(globalThis);
+  var live = /* @__PURE__ */ new Map();
+  var next = 1;
+  var slot = -1;
+  var ran = -1;
+  function requestAnimationFrame(cb) {
+    const id = next++;
+    const wait = (t3) => {
+      const s4 = Math.floor(t3 * 30 / 1e3);
+      if (s4 === slot && t3 !== ran) return void live.set(id, native(wait));
+      slot = s4;
+      ran = t3;
+      live.delete(id);
+      cb(t3);
+    };
+    live.set(id, native(wait));
+    return id;
+  }
+  function cancelAnimationFrame(id) {
+    stop(live.get(id));
+    live.delete(id);
+  }
+
   // node_modules/asciify-engine/dist/field.js
   var e = { none: 3, flow: 1, orb: 2, drift: 4, swell: 5, caustics: 6, contour: 7, aurora: 8, ripple: 9, halo: 10, interference: 11, mesh: 12, cascade: 13, constellation: 14 };
   var t = (e2) => e2 ? "\nconst float VSCALE=6.;\nvec4 decodeFluid(vec4 t){return vec4((t.xy*2.-1.)*VSCALE,t.z,t.w);}\nvec4 encodeFluid(vec4 v){return vec4(clamp(v.xy/VSCALE*.5+.5,0.,1.),clamp(v.z,0.,1.),1.);}" : "\nvec4 decodeFluid(vec4 t){return t;}\nvec4 encodeFluid(vec4 v){return vec4(v.xyz,1.);}";
@@ -2669,13 +2694,25 @@ void main(){
     } else {
       initAsciify();
     }
-    document.addEventListener("visibilitychange", () => {
+    let away = false, covered = false;
+    const sync = () => {
       if (!bg) return;
-      if (document.hidden) {
-        bg.pause();
-      } else {
-        bg.play();
-      }
+      if (document.hidden || away || covered) bg.pause();
+      else bg.play();
+    };
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("blur", () => {
+      away = true;
+      sync();
+    });
+    window.addEventListener("focus", () => {
+      away = false;
+      sync();
+    });
+    document.addEventListener("handscover", (e2) => {
+      if (covered === e2.detail) return;
+      covered = e2.detail;
+      sync();
     });
     if (typeof window !== "undefined" && window.matchMedia) {
       const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

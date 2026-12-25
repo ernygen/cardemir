@@ -4,7 +4,8 @@
   "description": "Personal Space",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild main.js --bundle --format=iife --inject:raf30.js --outfile=bundle.js"
   },
   "keywords": [],
   "author": "",

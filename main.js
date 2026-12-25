@@ -58,14 +58,21 @@ if (typeof document !== 'undefined') {
     initAsciify();
   }
 
-  // Pause when tab/window is hidden, resume when visible
-  document.addEventListener('visibilitychange', () => {
+  // Only draw while somebody can see it: not in a hidden tab, not once the visitor has clicked over to
+  // another window (a game on the next screen needs the graphics card), and not while the hands cover it.
+  let away = false, covered = false;
+  const sync = () => {
     if (!bg) return;
-    if (document.hidden) {
-      bg.pause();
-    } else {
-      bg.play();
-    }
+    if (document.hidden || away || covered) bg.pause();
+    else bg.play();
+  };
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('blur', () => { away = true; sync(); });
+  window.addEventListener('focus', () => { away = false; sync(); });
+  document.addEventListener('handscover', e => {
+    if (covered === e.detail) return;
+    covered = e.detail;
+    sync();
   });
 
   // Respect prefers-reduced-motion dynamically if preference changes
