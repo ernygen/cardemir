@@ -689,10 +689,6 @@ body {
     font-size: 0.9em;
 }
 
-.card-links .gitlab {
-    color: var(--text-secondary);
-}
-
 .works-empty {
     grid-column: 1 / -1;
     text-align: center;
