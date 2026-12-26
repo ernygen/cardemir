@@ -1281,10 +1281,10 @@ body {
     text-align: center;
 }
 
-/* ===== Small labels in the pixel face, always 16 px so every pixel stays square ===== */
+/* ===== Small labels in the pixel face, always 18 px (or a multiple) so every pixel stays square ===== */
 .tags li,
 .kit-role {
-    font: 400 16px/1.25 'Cardemir Pixel', var(--font-body);
+    font: 400 18px/1.2 'Cardemir Pixel', var(--font-body);
 }
 
 /* ===== Cut corners, as on the letters of the logo: top left and bottom right.
@@ -1718,7 +1718,7 @@ body {
 
 .car-count {
     margin: 4px 0 10px;
-    font: 400 16px/1.25 'Cardemir Pixel', var(--font-body);
+    font: 400 18px/1.2 'Cardemir Pixel', var(--font-body);
     color: var(--team);
 }
 
@@ -1751,7 +1751,7 @@ body {
 
 .car-spec dd {
     margin: 0;
-    font: 400 16px/1.25 'Cardemir Pixel', var(--font-body);
+    font: 400 18px/1.2 'Cardemir Pixel', var(--font-body);
     text-align: right;
 }
 
