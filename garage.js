@@ -13,7 +13,7 @@
         {"id": "haas-night", "name": "Haas Night", "team": "Haas", "color": "#ff4338", "shots": ["front", "side", "nose", "body"], "series": "F1CC", "season": "2026"},
         {"id": "las-vegas", "name": "Haas Las Vegas GP", "team": "Haas", "color": "#ff4338", "shots": ["front", "side", "nose", "body"], "race": "lve", "series": "F1CC", "season": "2026"},
         {"id": "haas-australia", "name": "Haas Australian GP", "team": "Haas", "color": "#5b74ff", "shots": ["front", "side", "other", "nose", "body"], "race": "aus", "series": "F1CC", "season": "2026"},
-        {"id": "haas-womens-day", "name": "Haas Women’s Day", "team": "Haas", "color": "#ee6fe6", "shots": ["front", "side", "nose", "body"], "with": "thated"},
+        {"id": "haas-womens-day", "name": "Haas Women’s Day", "team": "Haas", "color": "#ee6fe6", "shots": ["front", "side", "nose", "body"], "series": "BTG", "with": "thated"},
         {"id": "red-bull-test", "name": "Red Bull Test Concept", "team": "Red Bull", "color": "#7f8fff", "shots": ["front", "side", "nose", "body"], "series": "BTG", "base": "game", "link": "https://www.overtake.gg/downloads/red-bull-concept-livery-inspired-by-2018-testing.86232/"},
         {"id": "racing-bulls", "name": "Racing Bulls Summer Edition", "team": "Racing Bulls", "color": "#ffdc2e", "shots": ["front", "side", "nose", "body"], "series": "BTG", "base": "game"},
         {"id": "red-bull-suzuka", "name": "Red Bull Suzuka", "team": "Red Bull", "color": "#ffa6cb", "shots": ["front", "side", "nose", "body"], "race": "jpn", "series": "BTG", "base": "wiechuz"},

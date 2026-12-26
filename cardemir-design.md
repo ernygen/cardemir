@@ -60,6 +60,7 @@ Not sure? Use Main. Never show two accents on one page, except on a page that li
 | Tags, years, data | Cardemir Pixel | 18 px | Only 18, 36, 54 px. Other sizes blur the pixels |
 | Large display words | Cardemir | 40 px and up | Optional |
 | Art display words | Cardy | 40 px and up | Art and Design only |
+| Icons | Cardemir Symbols | 24 px and up | `a` car, `b` flag, `f` football, `g` controller, `k` helmet, `l` tyre, `o` code, `p` spray can, `s` stopwatch, `u` trophy, `y` lightning. Add `aria-hidden="true"` |
 
 - Aygen Hand is Eren's handwriting. Titles only, never all capitals, never for paragraphs or buttons. Do not add `letter-spacing`: the spacing is built into the font, and `letter-spacing` breaks it.
 - Bahnschrift comes with Windows and may not be hosted. Never add it as a web font. Barlow takes over where it is missing.
@@ -96,6 +97,7 @@ Not sure? Use Main. Never show two accents on one page, except on a page that li
 @font-face { font-family: 'Aygen Hand'; src: url('https://ernygen.github.io/cardemir/fonts/AygenHand-Regular.woff2') format('woff2'); font-display: swap; size-adjust: 150%; ascent-override: 66%; descent-override: 34%; }
 @font-face { font-family: 'Cardemir Pixel'; src: url('https://ernygen.github.io/cardemir/fonts/CardemirPixel-Regular.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Cardemir'; src: url('https://ernygen.github.io/cardemir/fonts/Cardemir-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cardemir Symbols'; src: url('https://ernygen.github.io/cardemir/fonts/Cardemir-Symbols.woff2') format('woff2'); font-display: block; }
 @font-face { font-family: 'Cardy'; src: url('https://ernygen.github.io/cardemir/fonts/Cardy-Regular.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Barlow'; font-weight: 400; src: url('https://ernygen.github.io/cardemir/fonts/barlow-latin-400-normal.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
 @font-face { font-family: 'Barlow'; font-weight: 400; src: url('https://ernygen.github.io/cardemir/fonts/barlow-latin-ext-400-normal.woff2') format('woff2'); font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02AF; }

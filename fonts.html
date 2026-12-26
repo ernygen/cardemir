@@ -41,30 +41,98 @@
 </header>
 
 <main class="hero-wrapper">
-    <section class="content kits-card" id="fonts">
+    <section class="content kits-card bench" id="fonts">
         <h1 class="section-title" data-i18n="fonts.title">Fonts</h1>
         <p class="works-intro" data-i18n="fonts.intro"></p>
-        <input class="font-try" type="text" maxlength="24" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:fonts.try;aria-label:fonts.try">
-        <div class="font-list">
-            <div class="font-row">
-                <h3>Cardemir</h3><p data-i18n="fonts.cardemir"></p>
-                <div class="specimen f-cardemir" data-sample="Cardemir">Cardemir</div>
-                <ul class="font-styles" aria-label="Cardemir"><li class="f-light">Light</li><li class="f-cardemir">Regular</li><li class="f-black">Black</li><li class="f-italic">Italic</li><li class="f-outline">Outline</li></ul>
+        <div class="bench-bar">
+            <input class="font-try bench-text" type="text" maxlength="60" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:fonts.try;aria-label:fonts.try">
+            <label class="bench-slider"><span data-i18n="fonts.size">Size</span> <input class="bench-size" type="range" min="24" max="160" value="96"> <output class="bench-px"></output></label>
+            <div class="bench-colors" role="group" data-i18n-attr="aria-label:fonts.color">
+                <button type="button" data-color="" aria-pressed="true" data-i18n="fonts.own">Own</button>
+                <button type="button" class="dot" data-color="#8fd3c7" aria-pressed="false" aria-label="Mint" title="Mint" style="--c: #8fd3c7"></button>
+                <button type="button" class="dot" data-color="#b9c3c9" aria-pressed="false" aria-label="Iron" title="Iron" style="--c: #b9c3c9"></button>
+                <button type="button" class="dot" data-color="#ffd23f" aria-pressed="false" aria-label="Yellow" title="Yellow" style="--c: #ffd23f"></button>
+                <button type="button" class="dot" data-color="#e10600" aria-pressed="false" aria-label="Red" title="Red" style="--c: #e10600"></button>
+                <button type="button" class="bench-light" aria-pressed="false" data-i18n="fonts.light">White background</button>
             </div>
-            <div class="font-row">
-                <h3>Cardemir Pixel</h3><p data-i18n="fonts.pixel"></p>
-                <div class="specimen f-pixel" data-sample="Cardemir Pixel">Cardemir Pixel</div>
-            </div>
-            <div class="font-row">
-                <h3>Cardy</h3><p data-i18n="fonts.cardy"></p>
-                <div class="specimen f-cardy" data-sample="Cardy">Cardy</div>
-                <div class="specimen f-akan" data-sample="Akan">Akan</div>
-            </div>
-            <div class="font-row">
-                <h3>Aygen Hand</h3><p data-i18n="fonts.hand"></p>
-                <div class="specimen f-hand" data-sample="Aygen Hand">Aygen Hand</div>
+            <div class="bench-samples" role="group" data-i18n-attr="aria-label:fonts.samples">
+                <button type="button" data-sample="name" data-i18n="fonts.name">Name</button>
+                <button type="button" data-sample="sentence" data-i18n="fonts.sentence">Sentence</button>
+                <button type="button" data-sample="turkish" data-i18n="fonts.turkish">Turkish letters</button>
+                <button type="button" data-sample="numbers" data-i18n="fonts.numbers">Numbers</button>
             </div>
         </div>
+        <section class="font-row" id="font-cardemir">
+            <div class="font-head">
+                <div><h2>Cardemir</h2><p data-i18n="fonts.cardemir"></p></div>
+                <a class="btn-contact" href="fonts/download/cardemir.zip" download aria-label="Download Cardemir"><span data-i18n="fonts.download">Download</span></a>
+            </div>
+            <div class="specimen">Cardemir</div>
+            <p class="missing" hidden></p>
+            <div class="styles"></div>
+            <details>
+                <summary data-i18n="fonts.letters">All letters</summary>
+                <div class="glyphs"></div>
+            </details>
+        </section>
+        <section class="font-row" id="font-pixel">
+            <div class="font-head">
+                <div><h2>Cardemir Pixel</h2><p data-i18n="fonts.pixel"></p></div>
+                <a class="btn-contact" href="fonts/download/cardemir-pixel.zip" download aria-label="Download Cardemir Pixel"><span data-i18n="fonts.download">Download</span></a>
+            </div>
+            <div class="specimen">Cardemir Pixel</div>
+            <p class="missing" hidden></p>
+            <details>
+                <summary data-i18n="fonts.letters">All letters</summary>
+                <div class="glyphs"></div>
+            </details>
+        </section>
+        <section class="font-row" id="font-symbols">
+            <div class="font-head">
+                <div><h2>Cardemir Symbols</h2><p data-i18n="fonts.symbols"></p></div>
+                <a class="btn-contact" href="fonts/download/cardemir-symbols.zip" download aria-label="Download Cardemir Symbols"><span data-i18n="fonts.download">Download</span></a>
+            </div>
+            <ul class="symbols">
+                <li><b aria-hidden="true">a</b><span data-i18n="sym.car"></span> <kbd>A</kbd></li>
+                <li><b aria-hidden="true">b</b><span data-i18n="sym.flag"></span> <kbd>B</kbd></li>
+                <li><b aria-hidden="true">k</b><span data-i18n="sym.helmet"></span> <kbd>K</kbd></li>
+                <li><b aria-hidden="true">l</b><span data-i18n="sym.tyre"></span> <kbd>L</kbd></li>
+                <li><b aria-hidden="true">s</b><span data-i18n="sym.watch"></span> <kbd>S</kbd></li>
+                <li><b aria-hidden="true">u</b><span data-i18n="sym.trophy"></span> <kbd>U</kbd></li>
+                <li><b aria-hidden="true">f</b><span data-i18n="sym.ball"></span> <kbd>F</kbd></li>
+                <li><b aria-hidden="true">g</b><span data-i18n="sym.pad"></span> <kbd>G</kbd></li>
+                <li><b aria-hidden="true">o</b><span data-i18n="sym.code"></span> <kbd>O</kbd></li>
+                <li><b aria-hidden="true">p</b><span data-i18n="sym.spray"></span> <kbd>P</kbd></li>
+                <li><b aria-hidden="true">y</b><span data-i18n="sym.bolt"></span> <kbd>Y</kbd></li>
+            </ul>
+        </section>
+        <section class="font-row" id="font-cardy">
+            <div class="font-head">
+                <div><h2>Cardy</h2><p data-i18n="fonts.cardy"></p></div>
+                <button type="button" class="drip" aria-pressed="false" data-i18n="fonts.drip">Dripping</button>
+                <a class="btn-contact" href="fonts/download/cardy.zip" download aria-label="Download Cardy"><span data-i18n="fonts.download">Download</span></a>
+            </div>
+            <div class="specimen">Cardy</div>
+            <p class="missing" hidden></p>
+            <details>
+                <summary data-i18n="fonts.letters">All letters</summary>
+                <div class="glyphs"></div>
+            </details>
+        </section>
+        <section class="font-row" id="font-hand">
+            <div class="font-head">
+                <div><h2>Aygen Hand</h2><p data-i18n="fonts.hand"></p></div>
+                <p class="not-free" data-i18n="fonts.private"></p>
+            </div>
+            <div class="specimen">Aygen Hand</div>
+            <p class="missing" hidden></p>
+            <div class="styles"></div>
+            <details>
+                <summary data-i18n="fonts.letters">All letters</summary>
+                <div class="glyphs"></div>
+            </details>
+        </section>
+        <p class="notice" data-i18n-html="fonts.licence"></p>
     </section>
 
     <footer class="site-footer">
@@ -76,13 +144,6 @@
 
 <script src="site.js"></script>
 <script src="header.js"></script>
-<script>
-    // Font tester: whatever is typed shows up in all four typefaces; empty brings their own names back.
-    const specimens = [...document.querySelectorAll('.specimen')];
-    document.querySelector('.font-try').addEventListener('input', e => {
-        const text = e.target.value.trim();
-        specimens.forEach(s => { s.textContent = text || s.dataset.sample; });
-    });
-</script>
+<script src="fonts.js"></script>
 </body>
 </html>
