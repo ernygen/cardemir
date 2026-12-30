@@ -1,9 +1,15 @@
 /* Brand fonts, served from this site.
-   Aygen Hand: headings, always in sentence case. Bahnschrift: everything that is read
+   Cardemir: headings. Aygen Hand: the footer. Bahnschrift: everything that is read
    (comes with Windows and may not be hosted), Barlow takes over where it is missing. */
 @font-face {
+    font-family: 'Aygen Easy';
+    src: url('fonts/AygenEasy-Regular.woff2?v=1.3') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
     font-family: 'Aygen Hand';
-    src: url('fonts/AygenHand-Regular.woff2') format('woff2');
+    src: url('fonts/AygenHand-Regular.woff2?v=1.3') format('woff2');
     font-weight: 400;
     font-display: swap;
     size-adjust: 150%;
@@ -88,7 +94,9 @@
     --theme-mint-subtle: rgba(143, 211, 199, 0.08);
     --text-primary: var(--text);
     --text-secondary: var(--iron);
-    --font-heading: 'Aygen Hand', cursive;
+    --font-heading: 'Cardemir', sans-serif;
+    --font-hand: 'Aygen Hand', cursive;
+    --font-num: 'Cardemir Timing', Bahnschrift, 'Barlow', sans-serif;
     --font-body: Bahnschrift, 'Barlow', sans-serif;
 }
 
@@ -226,14 +234,21 @@ body {
 
 .section-title {
     font-family: var(--font-heading);
-    font-size: 2.1rem;
+    font-size: 1.75rem;
     font-weight: 400;
-    line-height: 1.25;
+    line-height: 1.2;
     margin-bottom: 20px;
     color: var(--theme-mint);
     text-align: center;
     position: relative;
     padding-bottom: 12px;
+}
+
+h1.section-title { font-size: 2.5rem; }
+
+@media (max-width: 480px) {
+    .section-title { font-family: 'Cardemir Condensed', sans-serif; font-size: 1.625rem; }
+    h1.section-title { font-size: 2rem; }
 }
 
 .section-title::after {
@@ -609,6 +624,9 @@ body {
     text-align: center;
 }
 
+/* More than one sentence reads from the left. */
+.works-intro.long { text-align: left; }
+
 .filters {
     display: flex;
     flex-wrap: wrap;
@@ -805,74 +823,74 @@ body {
 /* ===== Fonts ===== */
 @font-face {
     font-family: 'Cardemir';
-    src: url('fonts/Cardemir-Regular.woff2') format('woff2');
+    src: url('fonts/Cardemir-Regular.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardemir Light';
-    src: url('fonts/Cardemir-Light.woff2') format('woff2');
+    src: url('fonts/Cardemir-Light.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardemir Black';
-    src: url('fonts/Cardemir-Black.woff2') format('woff2');
+    src: url('fonts/Cardemir-Black.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardemir Italic';
-    src: url('fonts/Cardemir-Italic.woff2') format('woff2');
+    src: url('fonts/Cardemir-Italic.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardemir Outline';
-    src: url('fonts/Cardemir-Outline.woff2') format('woff2');
+    src: url('fonts/Cardemir-Outline.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardemir Pixel';
-    src: url('fonts/CardemirPixel-Regular.woff2') format('woff2');
+    src: url('fonts/CardemirPixel-Regular.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardy';
-    src: url('fonts/Cardy-Regular.woff2') format('woff2');
+    src: url('fonts/Cardy-Regular.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardy Akan';
-    src: url('fonts/CardyAkan-Regular.woff2') format('woff2');
+    src: url('fonts/CardyAkan-Regular.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardemir Condensed';
-    src: url('fonts/Cardemir-Condensed.woff2') format('woff2');
+    src: url('fonts/Cardemir-Condensed.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Cardemir Timing';
-    src: url('fonts/Cardemir-Timing.woff2') format('woff2');
+    src: url('fonts/Cardemir-Timing.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 /* The heading version of Aygen Hand has adjusted metrics; the bench shows it as it is. */
 @font-face {
     font-family: 'Aygen Hand Bench';
-    src: url('fonts/AygenHand-Regular.woff2') format('woff2');
+    src: url('fonts/AygenHand-Regular.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Aygen Print';
-    src: url('fonts/AygenPrint-Regular.woff2') format('woff2');
+    src: url('fonts/AygenPrint-Regular.woff2?v=1.3') format('woff2');
     font-display: swap;
 }
 
@@ -975,7 +993,7 @@ body {
 
 .font-head > div { flex: 1 1 320px; }
 
-.font-row h2 {
+.font-row h3 {
     margin: 0;
     font: 600 1.2rem/1.25 var(--font-body);
 }
@@ -1049,7 +1067,7 @@ body {
 
 @font-face {
     font-family: 'Cardemir Symbols';
-    src: url('fonts/Cardemir-Symbols.woff2') format('woff2');
+    src: url('fonts/Cardemir-Symbols.woff2?v=1.4') format('woff2');
     font-display: block;
 }
 
@@ -1173,7 +1191,7 @@ body {
 }
 
 .about-card h2 { margin: 0 0 8px; }
-.about-card h3 { margin: 28px 0 8px; font-size: 1.6rem; font-weight: 400; line-height: 1.25; }
+.about-card h3 { margin: 28px 0 8px; font-size: 1.375rem; font-weight: 400; line-height: 1.25; }
 .about-card p,
 .about-card li { color: var(--text-primary); }
 .about-card strong { color: #bbf7ec; }
@@ -1250,11 +1268,11 @@ body {
     pointer-events: none;
     /* full viewport width: the wrists sit on the left and right screen edges */
     background: url('images/hands.png') center calc(100% - 120px) / 100vw auto no-repeat;
-    opacity: var(--hands, 0);
+    opacity: calc(0.45 * var(--hands, 0));
 }
 
 .single-page #hero.bg-layer {
-    opacity: calc(1 - var(--hands, 0));
+    opacity: calc(0.45 * (1 - var(--hands, 0))); /* quiet enough for the menu and the logo in front */
 }
 
 .single-page #contact {
@@ -1268,7 +1286,7 @@ body {
     justify-content: center;
     align-items: center;
     gap: 14px;
-    font: 400 1.7rem/1.2 var(--font-heading);
+    font: 400 1.7rem/1.2 var(--font-hand);
     color: var(--iron);
     white-space: nowrap;
 }
@@ -1282,14 +1300,6 @@ body {
     .site-footer { gap: 8px; font-size: 1.25rem; }
 }
 
-/* Names in the introduction, in the handwriting. */
-.eren,
-.aygen {
-    font-family: var(--font-heading);
-    font-size: 1.12em;
-    line-height: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -1299,79 +1309,6 @@ body {
     }
 }
 
-
-/* ===== Fields: one name, five marks. Each opens the section that belongs to it ===== */
-.content.fields {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    align-items: stretch;
-    gap: 12px;
-    max-width: 992px;
-    padding: 20px;
-}
-
-.field {
-    --accent: var(--mint);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 104px;
-    box-sizing: border-box;
-    padding: 18px 10px 14px;
-    border: 1px solid var(--card-border);
-    border-radius: 14px 0;
-    corner-shape: bevel;
-    color: var(--iron);
-    font-size: 0.95rem;
-    line-height: 1.3;
-    text-align: center;
-    text-decoration: none;
-    transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.field img {
-    width: 100%;
-    max-width: 150px;
-    height: 44px;
-    object-fit: contain;
-}
-
-/* The Cardy artwork carries its own margin. */
-.field-art img {
-    height: 72px;
-    margin: -14px 0;
-}
-
-.field:hover,
-.field:focus-visible {
-    border-color: var(--accent);
-    color: var(--text);
-}
-
-.field-f1 { --accent: #e10600; }
-.field-sport { --accent: #ffffff; }
-.field-design,
-.field-art { --accent: #ffd23f; }
-
-@media (max-width: 720px) {
-    .content.fields { grid-template-columns: repeat(6, 1fr); padding: 14px; gap: 10px; }
-    .field { grid-column: span 2; }
-    .field:nth-child(-n + 2) { grid-column: span 3; }
-    .field { min-height: 92px; padding: 14px 6px 12px; font-size: 0.85rem; }
-    .field img { height: 34px; }
-    .field-art img { height: 56px; margin: -11px 0; }
-}
-
-#liveries,
-#kits,
-#brand,
-#fonts {
-    scroll-margin-top: 80px;
-}
-
-.about-card .tags li { color: var(--mint); }
 
 /* ===== Field colours: the section speaks in the colour of its own mark ===== */
 #liveries { --accent: #e10600; }
@@ -1399,8 +1336,7 @@ body {
     background: linear-gradient(90deg, #7a0c14 33.3%, #ffffff 33.3% 66.6%, #0c4424 66.6%);
 }
 
-#liveries .kit-role,
-#kits .kit-role {
+#liveries .kit-role {
     color: var(--iron);
 }
 
@@ -1475,11 +1411,14 @@ body {
     text-align: center;
 }
 
-/* ===== Small labels in the pixel face, always 18 px (or a multiple) so every pixel stays square ===== */
+/* ===== Small labels and figures in Cardemir Timing. Only the Code field uses the pixel face,
+   at 18 px or a multiple, so every pixel stays square. ===== */
 .tags li,
 .kit-role {
-    font: 400 18px/1.2 'Cardemir Pixel', var(--font-body);
+    font: 400 20px/1.2 var(--font-num);
 }
+
+#projects .tags li { font: 400 18px/1.2 'Cardemir Pixel', var(--font-body); }
 
 /* ===== Cut corners, as on the letters of the logo: top left and bottom right.
    Browsers without corner-shape get the same shape through clip-path. ===== */
@@ -1501,7 +1440,6 @@ body {
     .kit img,
     .brand-pages img,
     .about-portrait,
-    .field,
     .btn-contact,
     .filters button,
     .font-try,
@@ -1516,14 +1454,12 @@ body {
     .work-card,
     .kit img,
     .brand-pages img,
-    .about-portrait,
-    .field { --cut: 16px; }
+    .about-portrait { --cut: 16px; }
     .tags li { --cut: 6px; }
     .btn-contact:focus-visible,
     .filters button:focus-visible,
     .font-try:focus-visible,
-    .lang-switch button:focus-visible,
-    .field:focus-visible { outline-offset: -3px; }
+    .lang-switch button:focus-visible { outline-offset: -3px; }
 }
 
 /* ===== Header ===== */
@@ -1546,7 +1482,7 @@ body {
     border-color: var(--card-border);
 }
 
-/* The tile makes way for the wordmark once the big logo is out of view. */
+
 .site-mark {
     position: relative;
     flex-shrink: 0;
@@ -1559,11 +1495,10 @@ body {
     left: 0;
     top: 50%;
     transform: translateY(-50%);
-    transition: opacity 0.25s ease;
+    transition: opacity var(--fade, 0.25s) ease;
 }
 
-.mark-word,
-.past-logo .mark-tile { opacity: 0; }
+.mark-word { opacity: 0; }
 .past-logo .mark-word { opacity: 1; }
 
 .site-nav {
@@ -1684,9 +1619,8 @@ body {
 
 .site-nav a { --accent: var(--mint); }
 .site-nav a[href="liveries.html"] { --accent: #e10600; }
-.site-nav a[href="kits.html"] { --accent: #ffffff; }
-.site-nav a[href="brand.html"],
-.site-nav a[href="fonts.html"] { --accent: #ffd23f; }
+.site-nav a[href="anka.html"] { --accent: #ffffff; }
+.site-nav a[href="brand.html"] { --accent: #ffd23f; }
 
 @media (max-width: 380px) {
     .site-header { gap: 8px; }
@@ -1702,20 +1636,17 @@ body {
     align-items: baseline;
     align-content: flex-start;
     gap: 4px 10px;
-    color: var(--text);
-    text-decoration: none;
-}
-
-.pick img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    margin-bottom: 8px;
-    object-fit: cover;
-    object-position: 50% 15%;
+    padding: 26px 26px 24px;
+    border: 1px solid var(--card-border);
     border-radius: 16px 0;
     corner-shape: bevel;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.25s ease, background 0.25s ease;
 }
+
+.pick:hover { border-color: var(--accent, var(--mint)); background: rgba(255, 255, 255, 0.04); }
+.pick:hover .pick-logo img { transform: translateX(6px); }
 
 .pick h3 {
     margin: 0;
@@ -1731,16 +1662,23 @@ body {
 
 .pick .kit-role { color: var(--accent, var(--mint)); }
 .pick-liveries { --accent: #ff4a3d; }
-.pick-kits { --accent: #ffffff; }
+.pick-anka { --accent: #ffffff; }
+
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; }
+
+.pick-logo { display: flex; align-items: center; width: 100%; height: 64px; margin-bottom: 14px; }
+.pick-logo img { width: auto; height: auto; max-width: min(250px, 100%); max-height: 56px; transition: transform 0.3s ease; }
+.project-logo { display: block; width: auto; height: 26px; margin-bottom: 10px; }
+.project { scroll-margin-top: 76px; }
 .pick:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .pick:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
 
 @media (max-width: 720px) {
-    #featured .kits-grid { grid-template-columns: 1fr; }
+    .picks { grid-template-columns: 1fr; }
 }
 
 @supports not (corner-shape: bevel) {
-    .pick img {
+    .pick {
         border-radius: 0;
         clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
     }
@@ -1766,11 +1704,20 @@ body {
     .site-mark .mark-art { width: 86px; }
 }
 
-/* Pages fade into each other, so the logo visibly changes with the field. */
+/* Pages fade into each other. The header stays put, and header.js changes the logo by way of the C. */
 @media (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }
-    .site-mark { view-transition-name: site-mark; }
+    .site-header { view-transition-name: site-header; }
+    ::view-transition-group(site-header),
+    ::view-transition-new(site-header) { animation: none; }
+    ::view-transition-old(site-header) { display: none; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0.22s; }
 }
+
+.swap .site-mark > :not(.ghost) { opacity: 0; transition: none; }
+.site-mark img.ghost { opacity: 1; transition: none; }
+.melt { position: absolute; left: 0; top: 50%; height: auto; transform: translateY(-50%); overflow: visible; fill: var(--iron); }
 
 /* ===== Garage (liveries.html): --team is the colour of the car on the stage ===== */
 @property --team {
@@ -1854,7 +1801,10 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.25s ease-out;
 }
+
+.stage.zoom .stage-photo { transform: scale(2); }
 
 .stage button {
     position: absolute;
@@ -1868,6 +1818,32 @@ body {
     cursor: pointer;
     transition: background 0.2s ease;
 }
+
+.stage.spin { cursor: grab; touch-action: pan-y; user-select: none; }
+.stage.spin:active { cursor: grabbing; }
+
+.turn-hint {
+    position: absolute;
+    inset: auto 0 18px;
+    font-size: 0.9rem;
+    color: var(--text);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.stage.turned .turn-hint { opacity: 0; }
+
+/* Only for the keyboard and screen readers: with the mouse or a finger you drag the car itself. */
+.turn {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.stage:has(.turn:focus-visible) { outline: 2px solid var(--text); outline-offset: -4px; }
 
 .stage button:hover { background: var(--ink); }
 .stage-prev { left: 0; }
@@ -1912,7 +1888,7 @@ body {
 
 .car-count {
     margin: 4px 0 10px;
-    font: 400 18px/1.2 'Cardemir Pixel', var(--font-body);
+    font: 400 20px/1.2 var(--font-num);
     color: var(--team);
 }
 
@@ -1945,7 +1921,7 @@ body {
 
 .car-spec dd {
     margin: 0;
-    font: 400 18px/1.2 'Cardemir Pixel', var(--font-body);
+    font: 400 20px/1.2 var(--font-num);
     text-align: right;
 }
 
@@ -2012,10 +1988,11 @@ body {
 
     .stage { min-height: 0; max-height: none; border-radius: 16px 0; }
     .stage button { width: 40px; height: 52px; margin-top: -26px; }
+    .turn-hint { bottom: 10px; font-size: 0.8rem; }
     .garage .filters { margin: 4px 0 0; }
     .car-text { min-height: 0; }
     .shots { gap: 8px; }
-    .shots button { flex: 1 1 0; min-width: 0; font-size: 0.8rem; }
+    .shots button { flex: 0 1 132px; min-width: 0; font-size: 0.8rem; }
 
     .cars {
         display: flex;
@@ -2036,4 +2013,312 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .garage, .garage * { transition: none; }
+}
+
+/* ===== Easy reading (the Aa button in the header) ===== */
+.easy-toggle {
+    flex: none;
+    width: 38px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    font: 400 1rem/1 'Aygen Easy', var(--font-body);
+    cursor: pointer;
+    border-radius: 9px 0;
+    corner-shape: bevel;
+}
+
+@supports not (corner-shape: bevel) {
+    .easy-toggle {
+        border-radius: 0;
+        clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    }
+    .easy-toggle:focus-visible { outline-offset: -3px; }
+}
+
+@media (max-width: 960px) {
+    .easy-toggle { margin-left: auto; }
+    .site-header .easy-toggle + .lang-switch { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+    .site-header { gap: 8px; }
+    .site-header .lang-switch button { padding: 4px 7px; }
+    .easy-toggle { width: 34px; }
+}
+
+.easy-toggle:hover { color: var(--theme-mint); }
+.easy-toggle:focus-visible { outline: 2px solid var(--theme-mint); outline-offset: 2px; }
+.easy-toggle[aria-pressed="true"] { background: var(--theme-mint); color: var(--ink); }
+
+.easy {
+    --font-heading: 'Aygen Easy', Bahnschrift, 'Barlow', sans-serif;
+    --font-hand: 'Aygen Easy', Bahnschrift, 'Barlow', sans-serif;
+    --font-num: 'Aygen Easy', Bahnschrift, 'Barlow', sans-serif;
+}
+
+.easy .section-title { font-family: var(--font-heading); }
+.easy #projects .tags li { font: 400 18px/1.3 var(--font-num); }
+.easy :is(p, li, dd, dt, figcaption) { letter-spacing: 0.02em; word-spacing: 0.1em; }
+.easy main :is(p, li) { line-height: 1.75; }
+
+/* ===== Anka FC: a club page, not a Cardemir card. Maroon and green stripes, floodlight, dressing room ===== */
+.anka { position: relative; z-index: 1; width: 100%; padding-top: 60px; }
+
+.club {
+    position: relative;
+    overflow: hidden;
+    background: repeating-linear-gradient(90deg, #7a0c14 0 12.5%, #0c4424 12.5% 25%);
+}
+
+/* Floodlight from above, and the stripes sink into the page below. */
+.club::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(60% 90% at 30% 0, rgba(255, 255, 255, 0.16), transparent 70%),
+        linear-gradient(180deg, rgba(10, 12, 11, 0.1) 0, rgba(10, 12, 11, 0.35) 55%, var(--ink) 100%);
+}
+
+.club-in {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 6vw, 80px);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(36px, 6vw, 72px) 24px clamp(48px, 7vw, 88px);
+}
+
+.club-crest { width: 100%; height: auto; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)); }
+
+.club-name {
+    margin: 0;
+    font: 400 clamp(3.4rem, 10vw, 7.5rem)/0.95 var(--font-heading);
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.club-text { max-width: 34ch; margin: 18px 0 26px; font-size: 1.2rem; line-height: 1.5; color: #ffffff; }
+
+.club-facts { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 0; }
+.club-facts dt { font-size: 0.95rem; color: #e3e9e6; }
+.club-facts dd { min-height: 34px; margin: 2px 0 0; font: 400 1.7rem/34px var(--font-num); color: #ffffff; }
+.club-colours { display: flex; align-items: center; }
+.club-colours i { width: 34px; height: 22px; border: 1px solid rgba(255, 255, 255, 0.7); background: #7a0c14; }
+.club-colours i:nth-child(2) { background: #0c4424; }
+.club-colours i:nth-child(3) { background: #ffffff; }
+.club-colours i + i { border-left: 0; }
+
+.locker { --light: #0f5a30; max-width: 1080px; margin: 0 auto; padding: 8px 24px 40px; }
+.locker[data-kit="dovme"] { --light: #6d777d; }
+.locker[data-kit="gece"] { --light: #2f6d62; }
+.locker[data-kit="kivilcim"] { --light: #8d6f10; }
+.locker[data-kit="su"] { --light: #1c479f; }
+.locker[data-kit="kor"] { --light: #9c3413; }
+
+.locker-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin-bottom: 18px; }
+.locker-head p { margin: 0; color: var(--iron); }
+
+.locker-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    padding: 34px clamp(16px, 4vw, 48px);
+    border-radius: 26px 0;
+    corner-shape: bevel;
+    background: radial-gradient(70% 90% at 32% 42%, var(--light), transparent 75%), #121715;
+}
+
+.locker-shirt { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45)); }
+.locker-role { margin-bottom: 10px; }
+.locker-name { margin: 0 0 8px; font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.1 var(--font-heading); color: #ffffff; }
+.locker-text { margin: 0; font-size: 1.1rem; line-height: 1.5; color: #e3e9e6; }
+
+/* The rail: every shirt hangs from the same bar. */
+.rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 8px; margin-top: 30px; border-top: 3px solid var(--iron); }
+
+.rail button {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 20px 6px 12px;
+    border: 0;
+    background: none;
+    color: var(--iron);
+    font: 400 0.95rem/1.3 var(--font-body);
+    cursor: pointer;
+}
+
+.rail button::before { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 26px; background: var(--iron); }
+.rail img { position: relative; width: 100%; height: auto; transform-origin: 50% -20px; transition: transform 0.25s ease; }
+.rail b { margin-top: 6px; font: 600 1.1rem/1.25 var(--font-body); color: var(--text); }
+.rail button:hover img { transform: rotate(-3deg); }
+.rail button[aria-pressed="true"] { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.12)); color: #ffffff; }
+.rail button[aria-pressed="true"]::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: linear-gradient(90deg, #a5121d 33.3%, #ffffff 33.3% 66.6%, #14733d 66.6%); }
+.rail button:focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
+
+@supports not (corner-shape: bevel) {
+    .locker-stage { border-radius: 0; clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px); }
+}
+
+@media (max-width: 720px) {
+    .club { background-size: 100% 100%; background-image: repeating-linear-gradient(90deg, #7a0c14 0 20%, #0c4424 20% 40%); }
+    .club-in { grid-template-columns: 1fr; gap: 22px; }
+    .club-crest { width: 168px; }
+    .club-facts { gap: 12px 26px; }
+    .locker { padding-inline: 14px; }
+    .locker-stage { grid-template-columns: 1fr; gap: 14px; padding: 24px 18px 26px; }
+    .rail { grid-template-columns: repeat(3, 1fr); gap: 14px 0; border-top: 0; }
+    .rail button { border-top: 3px solid var(--iron); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail img { transition: none; }
+}
+
+/* ===== Anka FC: how the club got here ===== */
+.club-more { margin-top: 28px; }
+.club .btn-contact { --mint: #ffffff; color: #ffffff; border-color: #ffffff; }
+.chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: center;
+    gap: 28px clamp(28px, 6vw, 84px);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 48px) 24px;
+    scroll-margin-top: 60px;
+}
+
+.chapter-wide { grid-template-columns: 1fr; }
+.chapter-text { max-width: 60ch; }
+.chapter h2 { margin: 0 0 12px; font: 400 clamp(1.9rem, 4vw, 2.7rem)/1.15 var(--font-heading); color: #ffffff; }
+.chapter-text p { margin: 0 0 12px; font-size: 1.15rem; line-height: 1.6; color: #dfe6e3; }
+.chapter figure { margin: 0; }
+.chapter-crest { display: grid; place-items: center; }
+.chapter-crest img { width: min(244px, 70%); height: auto; filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.5)); }
+
+.old-shirts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.old-shirts figure { padding: 26px 18px 18px; border-radius: 18px 0; corner-shape: bevel; background: #2b3431; }
+.old-shirts img { display: block; width: 100%; height: auto; }
+.old-shirts figcaption { margin-top: 14px; line-height: 1.4; color: #ffffff; }
+
+button.btn-contact { cursor: pointer; }
+button.btn-contact:not(:hover, :focus-visible) { background: none; }
+
+/* The first crest comes apart and builds the new one (anka-crest.js). */
+.morph { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 20px clamp(24px, 5vw, 64px); }
+.morph-stage { position: relative; aspect-ratio: 3900 / 4260; }
+.morph-stage > * { position: absolute; }
+.morph-parts { inset: 0; width: 100%; height: 100%; opacity: 0; }
+/* Both crests stand exactly where the pieces are drawn: 3155 of the 4260 units high. */
+.morph-old, .morph-new { top: 12.96%; height: 74.06%; width: auto; }
+.morph-old { left: 19.16%; }
+.morph-new { left: 13.2%; opacity: 0; }
+
+.morph-steps { display: grid; gap: 18px; margin: 0 0 8px; padding: 0; list-style: none; }
+.morph-steps li { display: grid; gap: 3px; padding-left: 18px; border-left: 4px solid #37423e; line-height: 1.45; color: var(--iron); transition: border-color 0.4s ease; }
+.morph-steps b { font: 600 1.2rem/1.3 var(--font-body); color: #ffffff; }
+.morph-steps li.on { border-color: #a5121d; }
+.morph-steps li:nth-child(even).on { border-color: #14733d; }
+
+@supports not (corner-shape: bevel) {
+    .old-shirts figure { border-radius: 0; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+}
+
+@media (max-width: 760px) {
+    .chapter { grid-template-columns: 1fr; padding-inline: 14px; }
+    .club-in { padding-inline: 14px; }
+    .old-shirts, .morph { grid-template-columns: 1fr; }
+    .morph-stage { width: 100%; max-width: 420px; justify-self: center; }
+    .old-shirts img { max-width: 320px; margin: 0 auto; }
+}
+
+/* Which shirt is it: outfield shirts get an outline, goalkeepers a yellow tag. */
+.role { display: inline-block; padding: 2px 10px; border: 1px solid currentColor; border-radius: 6px 0; corner-shape: bevel; font: 400 0.95rem/1.4 var(--font-body); color: #ffffff; }
+.role-gk { border-color: #ffd23f; background: #ffd23f; color: var(--ink); }
+.rail .role { margin-top: 4px; }
+.old-shirts .role { margin-bottom: 12px; }
+
+@supports not (corner-shape: bevel) { .role { border-radius: 0; } }
+
+@media (max-width: 480px) {
+    .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rail button { padding-inline: 2px; }
+    .rail .role { padding-inline: 6px; font-size: 0.85rem; }
+}
+
+.locker { scroll-margin-top: 60px; }
+.locker-head p { max-width: 68ch; }
+.site-footer { flex-wrap: wrap; }
+.footer-contact { flex-basis: 100%; margin-top: 10px; font: 400 1rem/1.4 var(--font-body); text-align: center; color: var(--iron); text-underline-offset: 4px; }
+.footer-contact:hover { color: var(--text); }
+#fonts { scroll-margin-top: 76px; }
+
+.locker .section-title { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+
+.chapter-text .credit { margin-top: 18px; font-size: 1rem; color: var(--iron); }
+
+/* ===== Home: the first screen ===== */
+.first-screen { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; min-height: calc(100vh - 84px); min-height: calc(100svh - 84px); }
+/* The header takes 84 px above it: lift the card so it is in the middle of the screen. */
+.first-screen .content { margin-block: 0 84px; }
+.first-screen .tagline { margin-bottom: 0; }
+/* The spray logo stands free: no card, only a soft dark spot so the line under it stays readable. */
+.first-screen .content { width: min(860px, 100%); max-width: none; padding: 40px 3vw; background: radial-gradient(closest-side, rgba(10, 13, 13, 0.94) 45%, rgba(10, 13, 13, 0)); border: 0; box-shadow: none; clip-path: none; backdrop-filter: none; }
+.first-screen .content::before, .first-screen .content::after { display: none; }
+.logo-spray { width: min(800px, 100%); }
+.scroll-down { position: absolute; bottom: 26px; left: 50%; padding: 8px; transform: translateX(-50%); }
+.scroll-down svg { display: block; overflow: visible; }
+.scroll-down path { fill: var(--mint); }
+.scroll-down path + path { fill: var(--iron); }
+.scroll-down:hover path { fill: #ffffff; }
+.scroll-down:focus-visible { outline: 2px solid var(--mint); }
+#featured { scroll-margin-top: 76px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .scroll-down path { animation: point-down 2s ease-in-out infinite; }
+    .scroll-down path + path { animation-delay: 0.16s; }
+
+    /* Things rise a little as they come into view. */
+    @supports (animation-timeline: view()) {
+        .pick, .work-card, .chapter-text, .old-shirts figure, .font-row, .brand-pages a, .swatches li, .accounts a, .facts li {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+    }
+}
+
+@keyframes point-down { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(9px); } }
+@keyframes rise { from { opacity: 0; translate: 0 26px; } }
+
+/* ===== The mark in its box: always the whole name ===== */
+.mark-box { position: absolute; left: 0; top: 50%; transform: translateY(-50%); clip-path: polygon(7px 0, 32px 0, 32px 25px, 25px 32px, 0 32px, 0 7px); transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.25, 1); }
+.box-iron, .box-rest { transition: transform 0.45s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.2s ease; }
+.box-iron { transform: translateX(-80px); }
+.box-rest { opacity: 0; transform: translateX(-46px); }
+.site-header .mark-box { clip-path: polygon(7px 0, 151.5px 0, 151.5px 25px, 144.5px 32px, 0 32px, 0 7px); }
+.site-header .box-iron, .site-header .box-rest { opacity: 1; transform: none; }
+.site-header .box-rest { transition-delay: 0s, 0.12s; }
+/* Same width as the marks of the other pages on a small phone, so it never runs into the buttons. */
+@media (max-width: 380px) { .site-header .mark-box { transform: translateY(-50%) scale(0.735); transform-origin: 0 50%; } }
+
+/* ===== Contact ===== */
+.accounts { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 8px 0 4px; }
+.accounts a { display: flex; align-items: center; gap: 12px; padding: 14px 24px 14px 18px; border: 1px solid var(--card-border); border-radius: 12px 0; corner-shape: bevel; font: 600 1.15rem/1.2 var(--font-body); color: var(--text); text-decoration: none; transition: border-color 0.25s ease, color 0.25s ease; }
+.accounts a:hover { border-color: var(--mint); color: var(--mint); }
+.accounts svg { fill: currentColor; }
+.sym { font: normal 400 1.2em/1 'Cardemir Symbols'; vertical-align: -0.12em; }
+
+@supports not (corner-shape: bevel) {
+    .accounts a { border-radius: 0; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
 }

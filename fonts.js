@@ -3,11 +3,11 @@
     const FONTS = {
         cardemir: {
             color: '#8fd3c7', styles: [['Regular', 'Cardemir'], ['Light', 'Cardemir Light'], ['Black', 'Cardemir Black'], ['Italic', 'Cardemir Italic'], ['Condensed', 'Cardemir Condensed'], ['Outline', 'Cardemir Outline'], ['Timing', 'Cardemir Timing']],
-            glyphs: "A Â Ä B C Ç D E È É Ë F G Ğ H I Î Ï İ J K L M N O Ö P Q R S Ş T U Û Ü V W X Y Z a â ä b c ç d e è é ê ë f g ğ h i ı î ï j k l m n o ö p q r s ş t u û ü v w x y z 0 1 2 3 4 5 6 7 8 9 ! \" # % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] _ { | } © ° · × – — ‘ ’ “ ” • … € ← →",
+            glyphs: "A À Á Â Ã Ä Å Æ B C Ç D E È É Ê Ë F G Ğ H I Ì Í Î Ï İ J K L M N Ñ O Ò Ó Ô Õ Ö Ø P Q R S Ş Š T U Ù Ú Û Ü V W X Y Ý Z a à á â ã ä å æ b c ç d e è é ê ë f g ğ h i ı ì í î ï j k l m n ñ o ò ó ô õ ö ø p q r s ş š t u ù ú û ü v w x y ý z 0 1 2 3 4 5 6 7 8 9 ! \" # % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] _ { | } © ° ± · × ß ÿ Œ œ – — ‘ ’ “ ” • … € ← → − ▲ ▼",
         },
         pixel: { color: '#8fd3c7', step: 18, styles: [['Regular', 'Cardemir Pixel']], glyphs: "A Â Ä B C Ç D E È É Ë F G Ğ H I Î Ï İ J K L M N O Ö P Q R S Ş T U Û Ü V W X Y Z a â ä b c ç d e è é ê ë f g ğ h i ı î ï j k l m n o ö p q r s ş t u û ü v w x y z 0 1 2 3 4 5 6 7 8 9 ! \" # % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] _ { | } © ° · × – — ‘ ’ “ ” • … € ← →" },
-        cardy: { color: '#ffd23f', styles: [['Regular', 'Cardy']], drip: 'Cardy Akan', glyphs: "A B C Ç D E F G Ğ H I İ J K L M N O Ö P Q R S Ş T U Ü V W X Y Z a b c ç d e é f g ğ h i ı j k l m n o ö p q r s ş t u ü v w x y z 0 1 2 3 4 5 6 7 8 9 ! \" # % & ' ( ) + , - . / : ; = ? @ _ – — ‘ ’ “ ” €" },
-        hand: { color: '#eef4f1', scale: 1.25, styles: [['Hand', 'Aygen Hand Bench'], ['Print', 'Aygen Print']], glyphs: "A B C Ç D E F G Ğ H I İ J K L M N O Ö P Q R S Ş T U Ü V W X Y Z a á ä b c ç d e è é ë f g ğ h i ı í ï j k l m n o ó ö p q r s ş t u ú ü v w x y z 0 1 2 3 4 5 6 7 8 9 ! \" # % & ' ( ) + , - . / : ; = ? @ _ ~ · – — ‘ ’ “ ” … €" },
+        cardy: { color: '#ffd23f', styles: [['Regular', 'Cardy']], drip: 'Cardy Akan', glyphs: "A À Á Â Ã Ä Å Æ B C Ç Č D E È É Ê Ë F G Ğ H I İ Ì Í Î Ï J K L M N Ñ O Ö Ò Ó Ô Õ Ø Œ P Q R S Ş Š T U Ü Ù Ú Û V W X Y Ý Z Ž a à á â ã ä å æ b c ç č d e é è ê ë f g ğ h i ì í î ï ı j k l m n ñ o ö ò ó ô õ ø œ p q r s ş ß š t u ü ù ú û v w x y ý ÿ z ž 0 1 2 3 4 5 6 7 8 9 ! \" # % & ' ( ) + , - . / : ; = ? @ _ – — ‘ ’ “ ” €" },
+        hand: { color: '#eef4f1', scale: 1.25, styles: [['Hand', 'Aygen Hand Bench'], ['Print', 'Aygen Print']], glyphs: "A Á B C Ç D E É F G Ğ H I Í İ J K L M N O Ó Ö P Q R S Ş Š T U Ü V W X Y Z a á â ã ä b c ç č d e è é ê ë f g ğ h i ı í î ï j k l m n ñ o ó ô õ ö ø p q r s ş š t u ú û ü v w x y z ž 0 1 2 3 4 5 6 7 8 9 ! \" # % & ' ( ) + , - . / : ; = ? @ _ ~ · – — ‘ ’ “ ” … €" },
     };
     const $ = s => document.querySelector(s);
     const input = $('.bench-text'), size = $('.bench-size'), sizeOut = $('.bench-px');
@@ -19,7 +19,7 @@
 
     const rows = Object.entries(FONTS).map(([id, font]) => {
         const row = document.getElementById('font-' + id);
-        const big = row.querySelector('.specimen'), name = row.querySelector('h2').textContent;
+        const big = row.querySelector('.specimen'), name = row.querySelector('h3').textContent;
         const missing = row.querySelector('.missing'), drip = row.querySelector('.drip');
         const has = new Set(font.glyphs.replaceAll(' ', ''));
         let style = 0, dripping = false;
